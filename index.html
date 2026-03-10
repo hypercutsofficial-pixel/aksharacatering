@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#0d0800"/>
+<meta name="description" content="Book catering for your wedding, birthday, or corporate event with Akshara Catering, Bidar."/>
+<title>Akshara Catering — Book Your Event</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:       #0d0800;
+  --parchment: #faf5ea;
+  --saffron:   #c8590a;
+  --amber:     #e0891a;
+  --gold:      #c9a84c;
+  --smoke:     #7a6e5e;
+  --cloud:     #ede4d0;
+  --surface:   #fffdf6;
+  --emerald:   #1a6b40;
+  --crimson:   #b82222;
+  --ff-d: 'Playfair Display', Georgia, serif;
+  --ff-b: 'Outfit', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--ff-b);
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100svh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 10%, rgba(200,89,10,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 85% 90%, rgba(201,168,76,0.06) 0%, transparent 70%);
+}
+
+/* ── SPLASH ────────────────────────────────────────────────────────────────── */
+#splash {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+  transition: opacity 0.55s var(--ease), visibility 0.55s;
+}
+#splash.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.splash-brand {
+  font-family: var(--ff-d);
+  font-size: clamp(2rem, 7vw, 3rem);
+  color: #fffdf6; font-weight: 400;
+  text-align: center; line-height: 1.15;
+  animation: upIn 0.7s var(--ease) 0.15s both;
+}
+.splash-brand em { color: var(--amber); font-style: italic; }
+.splash-tagline {
+  font-size: 0.85rem; color: rgba(255,255,255,0.4);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  animation: upIn 0.7s var(--ease) 0.3s both;
+}
+.splash-start {
+  display: flex; align-items: center; gap: 0.8rem;
+  background: var(--saffron); color: white;
+  border: none; cursor: pointer;
+  padding: 1rem 2.4rem; border-radius: 100px;
+  font-family: var(--ff-b); font-size: 1rem; font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 32px rgba(200,89,10,0.4);
+  transition: transform 0.2s var(--spring), background 0.2s;
+  animation: upIn 0.7s var(--ease) 0.45s both;
+}
+.splash-start:hover  { transform: scale(1.05); background: var(--amber); }
+.splash-start:active { transform: scale(0.96); }
+
+/* ── LAYOUT ────────────────────────────────────────────────────────────────── */
+#main { position: relative; z-index: 1; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+/* ── HEADER ────────────────────────────────────────────────────────────────── */
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 0 2rem;
+  border-bottom: 1px solid var(--cloud);
+  margin-bottom: 2.5rem;
+  animation: downIn 0.6s var(--ease) both;
+}
+.brand-name {
+  font-family: var(--ff-d); font-size: 1.3rem; font-weight: 600; color: var(--ink);
+}
+.brand-name span { color: var(--saffron); }
+.brand-sub { font-size: 0.7rem; color: var(--smoke); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.1rem; }
+.hbadges { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.hbadge {
+  font-size: 0.67rem; font-weight: 500; padding: 0.22rem 0.6rem;
+  border-radius: 100px; border: 1px solid var(--cloud);
+  color: var(--smoke); background: var(--surface); white-space: nowrap;
+}
+
+/* ── HERO ───────────────────────────────────────────────────────────────────── */
+.hero { text-align: center; margin-bottom: 2rem; animation: upIn 0.7s var(--ease) 0.05s both; }
+.hero h1 {
+  font-family: var(--ff-d); font-size: clamp(1.9rem, 5.5vw, 2.8rem);
+  font-weight: 400; line-height: 1.18; margin-bottom: 0.6rem;
+}
+.hero h1 em { font-style: italic; color: var(--saffron); }
+.hero p { font-size: 0.9rem; color: var(--smoke); max-width: 420px; margin: 0 auto; line-height: 1.6; }
+
+/* ── LANG TOGGLE ────────────────────────────────────────────────────────────── */
+.lang-row {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  margin-bottom: 1.75rem; animation: upIn 0.7s var(--ease) 0.1s both;
+}
+.lang-lbl { font-size: 0.76rem; color: var(--smoke); }
+.lang-toggle { display: flex; background: var(--cloud); border-radius: 100px; padding: 3px; gap: 3px; }
+.lbtn {
+  padding: 0.28rem 0.9rem; border: none; border-radius: 100px;
+  font-family: var(--ff-b); font-size: 0.76rem; font-weight: 500;
+  cursor: pointer; transition: all 0.18s; background: transparent; color: var(--smoke);
+}
+.lbtn.on { background: white; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+/* ── NOTIF ──────────────────────────────────────────────────────────────────── */
+.notif {
+  display: none; align-items: center; gap: 0.55rem;
+  padding: 0.75rem 1rem; border-radius: 10px;
+  font-size: 0.83rem; margin-bottom: 1.2rem;
+}
+.notif.on        { display: flex; animation: upIn 0.3s var(--ease) both; }
+.notif.success   { background: #eaf5ef; border: 1px solid #a8d9b8; color: #1a6b40; }
+.notif.error     { background: #fdecea; border: 1px solid #f0aaaa; color: var(--crimson); }
+.notif.info      { background: #fff3e0; border: 1px solid #f5cc80; color: #8a5500; }
+
+/* ── PROGRESS CARD ──────────────────────────────────────────────────────────── */
+.prog-card {
+  background: var(--surface); border: 1px solid var(--cloud); border-radius: 14px;
+  padding: 1rem 1.5rem; margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  animation: upIn 0.7s var(--ease) 0.15s both;
+}
+.prog-lbl { font-size: 0.8rem; color: var(--smoke); }
+.prog-lbl strong { color: var(--ink); font-weight: 600; }
+.step-dots { display: flex; gap: 5px; }
+.sdot { width: 8px; height: 8px; border-radius: 50%; background: var(--cloud); transition: all 0.3s; }
+.sdot.done { background: var(--saffron); }
+.sdot.now  { background: var(--amber); transform: scale(1.35); }
+
+/* ── AGENT CARD ─────────────────────────────────────────────────────────────── */
+.agent-card {
+  background: var(--surface); border: 1px solid var(--cloud); border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(13,8,0,0.07), 0 1px 2px rgba(13,8,0,0.04);
+  margin-bottom: 1.5rem;
+  animation: upIn 0.7s var(--ease) 0.2s both;
+}
+.agent-bar {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--cloud);
+  background: linear-gradient(135deg, rgba(200,89,10,0.04), transparent);
+}
+.av {
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--saffron), var(--amber));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; position: relative;
+  box-shadow: 0 4px 12px rgba(200,89,10,0.22);
+}
+.av.speaking::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid var(--saffron);
+  animation: ringOut 1.1s ease-out infinite;
+}
+@keyframes ringOut { 0% { transform:scale(1); opacity:0.8; } 100% { transform:scale(1.6); opacity:0; } }
+
+.agent-meta { flex: 1; min-width: 0; }
+.agent-name { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
+.agent-st {
+  font-size: 0.74rem; color: var(--smoke);
+  display: flex; align-items: center; gap: 0.3rem;
+}
+.stdot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); flex-shrink: 0;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.25; } }
+
+.restart-btn {
+  background: none; border: 1px solid var(--cloud); border-radius: 8px;
+  padding: 0.32rem 0.65rem; font-family: var(--ff-b); font-size: 0.72rem;
+  color: var(--smoke); cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.restart-btn:hover { border-color: var(--saffron); color: var(--saffron); }
+
+/* Progress bar */
+.pbar { height: 3px; background: var(--cloud); }
+.pfill {
+  height: 100%; background: linear-gradient(90deg, var(--saffron), var(--gold));
+  border-radius: 0 2px 2px 0; transition: width 0.45s var(--ease);
+}
+
+/* Conversation */
+#conv {
+  padding: 1.2rem 1.4rem; min-height: 240px; max-height: 360px;
+  overflow-y: auto; scroll-behavior: smooth;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+#conv::-webkit-scrollbar { width: 4px; }
+#conv::-webkit-scrollbar-thumb { background: var(--cloud); border-radius: 2px; }
+
+.msg { display: flex; gap: 0.55rem; animation: msgIn 0.3s var(--ease) both; }
+.msg.user { flex-direction: row-reverse; }
+@keyframes msgIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+.mav {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem; margin-top: 2px;
+}
+.msg.agent .mav { background: var(--saffron); color: white; }
+.msg.user  .mav { background: var(--ink); color: white; }
+
+.mbub {
+  max-width: 78%; padding: 0.62rem 0.92rem;
+  font-size: 0.875rem; line-height: 1.55;
+}
+.msg.agent .mbub {
+  background: white; border: 1px solid var(--cloud); color: var(--ink);
+  border-radius: 4px 16px 16px 4px;
+}
+.msg.user .mbub {
+  background: var(--ink); color: white;
+  border-radius: 16px 4px 4px 16px;
+}
+
+/* Typing */
+.tyrow { display: none; align-items: center; gap: 0.5rem; }
+.tyrow.show { display: flex; }
+.tybub {
+  background: white; border: 1px solid var(--cloud);
+  border-radius: 4px 16px 16px 4px;
+  padding: 0.58rem 0.85rem; display: flex; gap: 4px; align-items: center;
+}
+.tdot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--smoke);
+  animation: tdot 1.3s ease-in-out infinite;
+}
+.tdot:nth-child(2) { animation-delay: 0.18s; }
+.tdot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes tdot { 0%,60%,100%{transform:translateY(0);opacity:0.3;} 30%{transform:translateY(-5px);opacity:1;} }
+
+/* Controls */
+.controls {
+  padding: 1.2rem 1.4rem; border-top: 1px solid var(--cloud);
+  display: flex; flex-direction: column; align-items: center; gap: 0.9rem;
+}
+.mic-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+.mic-btn {
+  width: 66px; height: 66px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--ink); color: white;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(13,8,0,0.2);
+  transition: transform 0.2s var(--spring), box-shadow 0.2s, background 0.2s;
+}
+.mic-btn:hover:not(:disabled) { transform: scale(1.06); box-shadow: 0 8px 26px rgba(13,8,0,0.28); }
+.mic-btn:active:not(:disabled) { transform: scale(0.95); }
+.mic-btn.listening {
+  background: var(--saffron);
+  animation: micPulse 1.4s ease-in-out infinite;
+}
+@keyframes micPulse {
+  0%  { box-shadow: 0 0 0 0 rgba(200,89,10,0.45); }
+  70% { box-shadow: 0 0 0 18px rgba(200,89,10,0); }
+  100%{ box-shadow: 0 0 0 0 rgba(200,89,10,0); }
+}
+.mic-btn:disabled { background: var(--cloud); color: var(--smoke); cursor: not-allowed; box-shadow: none; transform: none !important; animation: none; }
+.mic-hint { font-size: 0.74rem; color: var(--smoke); text-align: center; }
+
+.text-row { display: flex; gap: 0.5rem; width: 100%; }
+.text-row input {
+  flex: 1; padding: 0.62rem 0.95rem;
+  border: 1px solid var(--cloud); border-radius: 10px;
+  font-family: var(--ff-b); font-size: 0.875rem;
+  background: white; color: var(--ink); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.text-row input:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(200,89,10,0.09); }
+.text-row input::placeholder { color: var(--smoke); opacity: 0.65; }
+.send-btn {
+  padding: 0.62rem 1.05rem; background: var(--saffron); color: white;
+  border: none; border-radius: 10px; cursor: pointer;
+  font-family: var(--ff-b); font-size: 0.875rem; font-weight: 500;
+  transition: background 0.18s, transform 0.15s;
+  display: flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+}
+.send-btn:hover  { background: var(--amber); }
+.send-btn:active { transform: scale(0.96); }
+
+/* ── SUMMARY ────────────────────────────────────────────────────────────────── */
+.sum-card {
+  background: var(--surface); border: 1px solid var(--cloud); border-radius: 14px;
+  overflow: hidden; margin-bottom: 1.5rem; display: none;
+}
+.sum-card.show { display: block; animation: upIn 0.4s var(--ease) both; }
+.sum-head {
+  padding: 0.85rem 1.4rem; border-bottom: 1px solid var(--cloud);
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--saffron);
+  background: linear-gradient(135deg, rgba(200,89,10,0.05), transparent);
+}
+.sum-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.sum-item {
+  padding: 0.85rem 1.4rem; border-bottom: 1px solid var(--cloud);
+}
+.sum-item:nth-child(odd)  { border-right: 1px solid var(--cloud); }
+.sum-item:nth-last-child(1):nth-child(odd),
+.sum-item:nth-last-child(2) { border-bottom: none; }
+.sum-item label {
+  display: block; font-size: 0.67rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--smoke); margin-bottom: 0.18rem;
+}
+.sum-item span { font-size: 0.875rem; font-weight: 500; color: var(--ink); }
+
+/* ── SUBMIT ─────────────────────────────────────────────────────────────────── */
+.sub-btn {
+  width: 100%; padding: 1rem;
+  background: linear-gradient(135deg, var(--saffron), var(--amber));
+  color: white; border: none; border-radius: 12px; cursor: pointer;
+  font-family: var(--ff-b); font-size: 1rem; font-weight: 600;
+  display: none; align-items: center; justify-content: center; gap: 0.55rem;
+  box-shadow: 0 6px 24px rgba(200,89,10,0.3);
+  transition: transform 0.2s var(--spring), box-shadow 0.2s;
+  margin-bottom: 1.5rem;
+}
+.sub-btn.show { display: flex; animation: upIn 0.4s var(--ease) both; }
+.sub-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,89,10,0.35); }
+.sub-btn:active:not(:disabled) { transform: translateY(0); }
+.sub-btn:disabled { background: var(--cloud); color: var(--smoke); cursor: not-allowed; box-shadow: none; }
+
+/* ── TRUST + FOOTER ─────────────────────────────────────────────────────────── */
+.trust {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+  padding: 1.4rem 0; border-top: 1px solid var(--cloud);
+  animation: upIn 0.7s var(--ease) 0.25s both;
+}
+.tchip {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.73rem; color: var(--smoke);
+  background: var(--surface); border: 1px solid var(--cloud);
+  padding: 0.32rem 0.75rem; border-radius: 100px;
+}
+footer {
+  text-align: center; padding: 1.5rem 0 0;
+  font-size: 0.73rem; color: var(--smoke);
+  border-top: 1px solid var(--cloud); line-height: 1.85;
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────────────────────────── */
+@keyframes upIn   { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes downIn { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .wrap { padding: 1rem 1rem 4rem; }
+  .sum-grid { grid-template-columns: 1fr; }
+  .sum-item:nth-child(odd)  { border-right: none; }
+  .sum-item { border-bottom: 1px solid var(--cloud) !important; }
+  .sum-item:last-child { border-bottom: none !important; }
+  .site-header { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .hbadges { justify-content: flex-start; }
+  #conv { min-height: 190px; max-height: 270px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH — collects required user gesture for speech -->
+<div id="splash">
+  <div class="splash-brand">Akshara<br/><em>Catering</em></div>
+  <p class="splash-tagline">AI Booking Assistant · 24 Hours</p>
+  <button class="splash-start" onclick="startSession()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="11" rx="3"/>
+      <path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+    </svg>
+    Tap to Begin Booking
+  </button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+<div class="wrap">
+
+  <header class="site-header">
+    <div>
+      <div class="brand-name">Akshara <span>Catering</span></div>
+      <div class="brand-sub">Bidar, Karnataka · Est. 2020</div>
+    </div>
+    <div class="hbadges">
+      <span class="hbadge">GST Registered</span>
+      <span class="hbadge">FSSAI Licensed</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Book Your <em>Perfect</em><br/>Event With Us</h1>
+    <p>Talk to our AI assistant Priya in English or Hinglish. She collects all your details in about 2 minutes.</p>
+  </div>
+
+  <div class="lang-row">
+    <span class="lang-lbl">Language:</span>
+    <div class="lang-toggle">
+      <button class="lbtn on" id="btn-en" onclick="setLang('en')">English</button>
+      <button class="lbtn"    id="btn-hi" onclick="setLang('hi')">हिंदी</button>
+    </div>
+  </div>
+
+  <div class="notif" id="notif"></div>
+
+  <div class="prog-card">
+    <div class="prog-lbl">
+      <strong id="prog-label">Ready to start</strong><br/>
+      <span id="prog-sub">9 questions · approx. 2 minutes</span>
+    </div>
+    <div class="step-dots" id="step-dots"></div>
+  </div>
+
+  <div class="agent-card">
+    <div class="agent-bar">
+      <div class="av" id="av">🧑‍🍳</div>
+      <div class="agent-meta">
+        <div class="agent-name">Priya — Booking Assistant</div>
+        <div class="agent-st">
+          <span class="stdot"></span>
+          <span id="ast">Online · Ready to help</span>
+        </div>
+      </div>
+      <button class="restart-btn" onclick="restartSession()">↺ Restart</button>
+    </div>
+
+    <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+
+    <div id="conv">
+      <div class="tyrow" id="tyrow">
+        <div class="mav" style="background:var(--saffron);color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.78rem;flex-shrink:0;margin-top:2px;">🧑‍🍳</div>
+        <div class="tybub"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="mic-wrap">
+        <button class="mic-btn" id="mic-btn" onclick="toggleMic()" disabled aria-label="Toggle microphone">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" id="mic-svg">
+            <rect x="9" y="2" width="6" height="11" rx="3"/>
+            <path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+        <span class="mic-hint" id="mic-hint">Waiting for Priya…</span>
+      </div>
+      <div class="text-row">
+        <input type="text" id="txtin" placeholder="Or type your answer here…"
+               onkeydown="if(event.key==='Enter')sendText()" autocomplete="off"/>
+        <button class="send-btn" onclick="sendText()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sum-card" id="sum-card">
+    <div class="sum-head">📋 Your Booking Details</div>
+    <div class="sum-grid" id="sum-grid"></div>
+  </div>
+
+  <button class="sub-btn" id="sub-btn" onclick="submitBooking()">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    Confirm &amp; Submit Booking
+  </button>
+
+  <div class="trust">
+    <div class="tchip">🔒 Secure &amp; Private</div>
+    <div class="tchip">📞 Callback within 2 hours</div>
+    <div class="tchip">🍛 Veg &amp; Non-veg menus</div>
+    <div class="tchip">📋 Instant reference number</div>
+  </div>
+
+  <footer>
+    Akshara Catering · Bidar, Karnataka<br/>
+    GST Registered · FSSAI Licensed · Serving since 2020
+  </footer>
+
+</div>
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────────────
+// After deploying your Worker, replace this URL with your actual Worker URL
+const WORKER_URL = 'https://akshara-worker.YOUR-SUBDOMAIN.workers.dev';
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let messages    = [];
+let bookingData = null;
+let curStep     = 0;
+let alive       = false;
+let isListening = false;
+let isSpeaking  = false;
+let lang        = 'en';
+let recog       = null;
+const synth     = window.speechSynthesis;
+const STEPS     = 9;
+
+// ─── SPEECH RECOGNITION ───────────────────────────────────────────────────────
+const SRClass   = window.SpeechRecognition || window.webkitSpeechRecognition;
+const srOk      = !!SRClass;
+
+function makeRecog() {
+  if (!srOk) return null;
+  const r = new SRClass();
+  r.continuous     = false;
+  r.interimResults = false;
+  r.lang           = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  r.onresult = e => {
+    const txt = e.results[0][0].transcript.trim();
+    stopListening();
+    if (txt) handleInput(txt);
+  };
+  r.onerror = e => {
+    stopListening();
+    if (e.error === 'not-allowed' || e.error === 'permission-denied') {
+      notify('Microphone access denied. Please type your answer below.', 'error');
+    }
+  };
+  r.onend = () => { if (isListening) stopListening(); };
+  return r;
+}
+
+// ─── LANGUAGE ─────────────────────────────────────────────────────────────────
+function setLang(l) {
+  lang = l;
+  document.getElementById('btn-en').classList.toggle('on', l === 'en');
+  document.getElementById('btn-hi').classList.toggle('on', l === 'hi');
+  recog = makeRecog();
+}
+
+// ─── SESSION ──────────────────────────────────────────────────────────────────
+function startSession() {
+  document.getElementById('splash').classList.add('gone');
+  alive = true;
+  recog = makeRecog();
+  buildDots();
+  if (!srOk) {
+    document.getElementById('mic-btn').disabled = true;
+    document.getElementById('mic-hint').textContent = 'Voice not supported — please type below';
+  }
+  // Load voices then call AI
+  const load = () => { synth.getVoices(); callAI(null, true); };
+  if (synth.getVoices().length) load();
+  else { synth.onvoiceschanged = load; }
+}
+
+function restartSession() {
+  messages    = [];
+  bookingData = null;
+  curStep     = 0;
+  synth.cancel();
+  stopListening();
+
+  const conv = document.getElementById('conv');
+  conv.innerHTML = `
+    <div class="tyrow" id="tyrow">
+      <div class="mav" style="background:var(--saffron);color:white;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.78rem;flex-shrink:0;margin-top:2px;">🧑‍🍳</div>
+      <div class="tybub"><div class="tdot"></div><div class="tdot"></div><div class="tdot"></div></div>
+    </div>`;
+
+  document.getElementById('sum-card').classList.remove('show');
+  document.getElementById('sub-btn').classList.remove('show');
+  document.getElementById('pfill').style.width = '0%';
+  document.getElementById('prog-label').textContent = 'Restarting…';
+  setStatus('Restarting…');
+  updateDots(0);
+  setTimeout(() => callAI(null, true), 300);
+}
+
+// ─── AI CALL ──────────────────────────────────────────────────────────────────
+async function callAI(userText, isInit) {
+  if (userText) messages.push({ role: 'user', content: userText });
+  else if (isInit) messages.push({ role: 'user', content: 'Hello, I want to book catering.' });
+
+  showTyping(true);
+  setStatus('Thinking…');
+  micDisable(true);
+
+  try {
+    const res  = await fetch(`${WORKER_URL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    showTyping(false);
+
+    if (data.type === 'complete' && data.data) {
+      bookingData = data.data;
+      curStep     = STEPS;
+      updateProg();
+      renderSummary();
+      const done = 'Perfect! I have all your details. Please review the summary below and tap Confirm to submit your booking. You will get a unique reference number immediately.';
+      addMsg(done, 'agent');
+      messages.push({ role: 'assistant', content: done });
+      speak(done, () => {});
+      document.getElementById('sub-btn').classList.add('show');
+      setStatus('All done — ready to confirm');
+    } else if (data.reply) {
+      addMsg(data.reply, 'agent');
+      messages.push({ role: 'assistant', content: data.reply });
+      curStep = Math.min(curStep + (isInit ? 0 : 1), STEPS - 1);
+      updateProg();
+      speak(data.reply, () => {
+        if (srOk) startListening();
+        else { micDisable(false); setStatus('Type your answer below'); }
+      });
+    }
+  } catch (e) {
+    showTyping(false);
+    micDisable(false);
+    console.error(e);
+    const fb = 'I am having trouble connecting right now. Please type your answer below or refresh the page.';
+    addMsg(fb, 'agent');
+    speak(fb, () => {});
+    setStatus('Connection issue — please type');
+  }
+}
+
+// ─── INPUT ────────────────────────────────────────────────────────────────────
+function handleInput(text) {
+  if (!text.trim() || !alive) return;
+  addMsg(text, 'user');
+  callAI(text);
+}
+
+function sendText() {
+  const el = document.getElementById('txtin');
+  const v  = el.value.trim();
+  if (!v) return;
+  el.value = '';
+  handleInput(v);
+}
+
+// ─── MIC ──────────────────────────────────────────────────────────────────────
+function toggleMic() {
+  if (isListening) stopListening(); else startListening();
+}
+
+function startListening() {
+  if (!srOk || isSpeaking) return;
+  try {
+    recog = makeRecog();
+    recog.start();
+    isListening = true;
+    document.getElementById('mic-btn').classList.add('listening');
+    document.getElementById('mic-hint').textContent = 'Listening… tap to stop';
+    setStatus('Listening…');
+  } catch (_) {}
+}
+
+function stopListening() {
+  isListening = false;
+  try { recog && recog.stop(); } catch (_) {}
+  document.getElementById('mic-btn').classList.remove('listening');
+  document.getElementById('mic-hint').textContent = 'Tap mic to speak';
+  if (!isSpeaking) setStatus('Your turn — speak or type');
+}
+
+function micDisable(off) {
+  document.getElementById('mic-btn').disabled = off;
+  if (!off) document.getElementById('mic-hint').textContent = srOk ? 'Tap mic to speak' : 'Type below';
+}
+
+// ─── SPEECH SYNTHESIS ─────────────────────────────────────────────────────────
+function speak(text, cb) {
+  synth.cancel();
+  setTimeout(() => {
+    const u  = new SpeechSynthesisUtterance(text);
+    u.lang   = lang === 'hi' ? 'hi-IN' : 'en-IN';
+    u.rate   = 0.93; u.pitch = 1.05;
+
+    const voices = synth.getVoices();
+    const pick   = voices.find(v => v.lang === 'en-IN')
+                || voices.find(v => v.lang.startsWith('en-IN'))
+                || voices.find(v => v.lang === 'en-GB')
+                || voices.find(v => v.lang.startsWith('en'));
+    if (pick) u.voice = pick;
+
+    isSpeaking = true;
+    document.getElementById('av').classList.add('speaking');
+    setStatus('Speaking…');
+    micDisable(true);
+
+    const done = () => {
+      isSpeaking = false;
+      document.getElementById('av').classList.remove('speaking');
+      if (cb) cb();
+    };
+    u.onend   = done;
+    u.onerror = done;
+    synth.speak(u);
+  }, 80);
+}
+
+// ─── UI ───────────────────────────────────────────────────────────────────────
+function addMsg(text, role) {
+  const conv = document.getElementById('conv');
+  const trow = document.getElementById('tyrow');
+  const el   = document.createElement('div');
+  el.className = `msg ${role}`;
+  el.innerHTML = `
+    <div class="mav">${role === 'agent' ? '🧑‍🍳' : '👤'}</div>
+    <div class="mbub">${esc(text)}</div>`;
+  conv.insertBefore(el, trow);
+  conv.scrollTop = conv.scrollHeight;
+}
+
+function esc(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function showTyping(v) {
+  const t = document.getElementById('tyrow');
+  if (t) {
+    t.classList.toggle('show', v);
+    document.getElementById('conv').scrollTop = 99999;
+  }
+}
+
+function setStatus(t) { document.getElementById('ast').textContent = t; }
+
+function notify(msg, type) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.className = `notif on ${type}`;
+  setTimeout(() => { el.className = 'notif'; }, 6000);
+}
+
+// ─── PROGRESS ─────────────────────────────────────────────────────────────────
+const FIELD_LABELS = ['Name','Phone','Event Type','Date','Venue','Guests','Menu','Budget','Special Req.'];
+
+function updateProg() {
+  const pct = Math.round((curStep / STEPS) * 100);
+  document.getElementById('pfill').style.width = pct + '%';
+  if (curStep >= STEPS) {
+    document.getElementById('prog-label').textContent = 'All details collected ✓';
+    document.getElementById('prog-sub').textContent   = 'Ready to submit';
+  } else {
+    document.getElementById('prog-label').textContent = `Collecting: ${FIELD_LABELS[curStep] || '…'}`;
+    document.getElementById('prog-sub').textContent   = `Step ${curStep + 1} of ${STEPS}`;
+  }
+  updateDots(curStep);
+}
+
+function buildDots() {
+  const w = document.getElementById('step-dots');
+  w.innerHTML = '';
+  for (let i = 0; i < STEPS; i++) {
+    const d = document.createElement('div');
+    d.className = 'sdot'; d.id = `d${i}`;
+    w.appendChild(d);
+  }
+}
+
+function updateDots(step) {
+  for (let i = 0; i < STEPS; i++) {
+    const d = document.getElementById(`d${i}`);
+    if (!d) continue;
+    d.className = 'sdot' + (i < step ? ' done' : i === step ? ' now' : '');
+  }
+}
+
+// ─── SUMMARY ──────────────────────────────────────────────────────────────────
+function renderSummary() {
+  if (!bookingData) return;
+  const fields = [
+    ['Customer Name',    bookingData.name],
+    ['Phone Number',     bookingData.phone],
+    ['Event Type',       bookingData.event_type],
+    ['Event Date',       bookingData.event_date],
+    ['Venue & City',     bookingData.venue],
+    ['Guest Count',      bookingData.guests],
+    ['Menu Preference',  bookingData.menu],
+    ['Budget',           bookingData.budget],
+    ['Special Requests', bookingData.special],
+  ];
+  document.getElementById('sum-grid').innerHTML =
+    fields.filter(f => f[1]).map(([l, v]) =>
+      `<div class="sum-item"><label>${l}</label><span>${esc(String(v))}</span></div>`
+    ).join('');
+  document.getElementById('sum-card').classList.add('show');
+}
+
+// ─── SUBMIT ───────────────────────────────────────────────────────────────────
+async function submitBooking() {
+  if (!bookingData) return;
+  const btn = document.getElementById('sub-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<span style="opacity:0.65">Submitting…</span>`;
+
+  try {
+    const res  = await fetch(`${WORKER_URL}/api/booking`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bookingData),
+    });
+    const data = await res.json();
+    if (data.success) {
+      window.location.href = `confirmation.html?ref=${encodeURIComponent(data.ref)}&name=${encodeURIComponent(bookingData.name || '')}`;
+    } else {
+      throw new Error(data.error || 'Submission failed');
+    }
+  } catch (e) {
+    btn.disabled = false;
+    btn.innerHTML = `✓ Confirm & Submit Booking`;
+    notify('Submission failed. Please check your connection and try again.', 'error');
+    console.error(e);
+  }
+}
+</script>
+</body>
+</html>
